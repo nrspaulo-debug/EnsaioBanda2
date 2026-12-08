@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BANDA CRISTO CONDUZ - REPERTÓRIO DE ENSAIO</title>
+    <!-- Tailwind CSS para layout responsivo e mobile-first -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter para alta legibilidade durante ensaios -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        banda: {
+                            marinho: '#0F2952',
+                            royal: '#1E40AF',
+                            tom: '#DC2626',
+                            verdeBorda: '#16A34A',
+                            verdeFundo: '#DCFCE7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Força letras maiúsculas em toda a interface e entradas de texto */
+        * {
+            text-transform: uppercase !important;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: #0F2952;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        input::placeholder {
+            color: #94A3B8;
+            font-weight: 700;
+        }
+
+        /* Oculta barra de rolagem horizontal na barra de filtros de cantores */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animação suave de entrada dos cartões */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .item-card {
+            animation: fadeIn 0.18s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white pb-36">
+
+    <!-- CABEÇALHO FIXO NO TOPO -->
+    <header class="bg-banda-marinho text-white shadow-md sticky top-0 z-30 border-b-4 border-banda-royal">
+        <div class="max-w-3xl mx-auto px-3.5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-white text-banda-marinho p-2 rounded-xl shadow-sm shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-black tracking-wide leading-tight">
+                        BANDA CRISTO CONDUZ
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-extrabold text-blue-200 tracking-wider">
+                        REPERTÓRIO DE ENSAIO
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-2.5 sm:px-4 pt-3">
+
+        <!-- FORMULÁRIO DE ADIÇÃO / EDIÇÃO -->
+        <section id="secao-formulario" class="bg-blue-50/90 border-2 border-banda-royal rounded-2xl p-2.5 sm:p-3.5 shadow-sm mb-3 transition-colors">
+
+            <!-- Indicador de modo edição -->
+            <div id="banner-edicao" class="hidden mb-2 bg-amber-100 border-2 border-amber-500 text-amber-950 px-3 py-1.5 rounded-xl flex items-center justify-between">
+                <span class="text-xs font-black tracking-wider">
+                    EDITANDO MÚSICA SELECIONADA
+                </span>
+                <button type="button" onclick="cancelarEdicao()" class="text-[11px] font-black underline text-red-700">
+                    CANCELAR
+                </button>
+            </div>
+
+            <form id="form-musica" onsubmit="adicionarOuSalvarMusica(event)" class="grid grid-cols-12 gap-1.5 sm:gap-2.5 items-end">
+                <input type="hidden" id="input-edit-id" value="">
+
+                <!-- CAMPO CANTOR -->
+                <div class="col-span-4">
+                    <label for="input-cantor" class="block text-[11px] sm:text-xs font-black text-banda-marinho mb-1 pl-1">
+                        CANTOR
+                    </label>
+                    <input
+                        type="text"
+                        id="input-cantor"
+                        placeholder="NOME"
+                        required
+                        autocomplete="off"
+                        class="w-full h-12 px-2.5 bg-white border-2 border-blue-300 focus:border-banda-royal focus:outline-none rounded-xl text-sm sm:text-base font-extrabold text-banda-marinho shadow-inner"
+                    >
+                </div>
+
+                <!-- CAMPO MÚSICA -->
+                <div class="col-span-5">
+                    <label for="input-musica" class="block text-[11px] sm:text-xs font-black text-banda-marinho mb-1 pl-1">
+                        MÚSICA
+                    </label>
+                    <input
+                        type="text"
+                        id="input-musica"
+                        placeholder="MÚSICA"
+                        required
+                        autocomplete="off"
+                        class="w-full h-12 px-2.5 bg-white border-2 border-blue-300 focus:border-banda-royal focus:outline-none rounded-xl text-sm sm:text-base font-extrabold text-banda-marinho shadow-inner"
+                    >
+                </div>
+
+                <!-- CAMPO TOM EM VERMELHO COM SUGESTÕES -->
+                <div class="col-span-3">
+                    <label for="input-tom" class="block text-[11px] sm:text-xs font-black text-banda-tom mb-1 text-center">
+                        TOM
+                    </label>
+                    <input
+                        type="text"
+                        id="input-tom"
+                        list="lista-tons"
+                        placeholder="G"
+                        maxlength="6"
+                        required
+                        autocomplete="off"
+                        class="w-full h-12 px-1 bg-white border-2 border-red-300 focus:border-banda-tom focus:outline-none rounded-xl text-base sm:text-lg font-black text-banda-tom text-center shadow-inner"
+                    >
+                    <datalist id="lista-tons">
+                        <option value="C"></option>
+                        <option value="Cm"></option>
+                        <option value="C#"></option>
+                        <option value="C#m"></option>
+                        <option value="D"></option>
+                        <option value="Dm"></option>
+                        <option value="Eb"></option>
+                        <option value="E"></option>
+                        <option value="Em"></option>
+                        <option value="F"></option>
+                        <option value="Fm"></option>
+                        <option value="F#"></option>
+                        <option value="F#m"></option>
+                        <option value="G"></option>
+                        <option value="Gm"></option>
+                        <option value="Ab"></option>
+                        <option value="A"></option>
+                        <option value="Am"></option>
+                        <option value="Bb"></option>
+                        <option value="Bbm"></option>
+                        <option value="B"></option>
+                        <option value="Bm"></option>
+                    </datalist>
+                </div>
+
+                <!-- BOTÕES ADICIONAR / SALVAR ALTERAÇÃO -->
+                <div class="col-span-12 mt-1 flex gap-2">
+                    <button
+                        type="submit"
+                        id="btn-submit-form"
+                        class="flex-1 h-12 bg-banda-royal hover:bg-banda-marinho active:scale-[0.99] text-white font-black text-sm sm:text-base tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                    >
+                        <svg id="icone-submit-form" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span id="texto-submit-form">ADICIONAR</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-cancelar-edicao"
+                        onclick="cancelarEdicao()"
+                        class="hidden h-12 px-4 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs sm:text-sm tracking-wider rounded-xl shadow-sm transition-all items-center justify-center"
+                    >
+                        CANCELAR
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- BARRA AUTOMÁTICA DE FILTRO POR CANTOR -->
+        <section id="secao-filtros" class="mb-3 bg-white border-2 border-blue-200 rounded-2xl p-2.5 shadow-2xs">
+            <div class="flex items-center justify-between mb-1.5 px-0.5">
+                <span class="text-[11px] font-black text-banda-marinho tracking-wider flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-banda-royal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                    </svg>
+                    FILTRAR POR CANTOR:
+                </span>
+                <button
+                    type="button"
+                    id="btn-desmarcar-todas"
+                    onclick="desmarcarTodas()"
+                    class="hidden text-[10px] font-black text-green-800 bg-green-100 border border-green-400 px-2 py-0.5 rounded-lg"
+                >
+                    DESMARCAR (<span id="contador-marcadas">0</span>)
+                </button>
+            </div>
+            <div id="container-filtros-cantor" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- Botões gerados dinamicamente via JavaScript -->
+            </div>
+        </section>
+
+        <!-- CABEÇALHO DA LISTA -->
+        <div class="flex items-center justify-between px-1.5 mb-2">
+            <h2 class="text-xs sm:text-sm font-black text-banda-marinho tracking-wider">
+                REPERTÓRIO (<span id="contador-exibidas">0</span>)
+                <span id="tag-filtro-ativo" class="hidden ml-1 text-[10px] bg-banda-royal text-white px-2 py-0.5 rounded-md"></span>
+            </h2>
+            <span class="text-[10px] sm:text-[11px] font-extrabold text-slate-500">
+                CANTOR • MÚSICA • <span class="text-banda-tom">TOM</span>
+            </span>
+        </div>
+
+        <!-- LISTA DE MÚSICAS EM LINHA ÚNICA LIMPA -->
+        <div id="lista-repertorio" class="space-y-2">
+            <!-- Cartões renderizados via JavaScript -->
+        </div>
+
+        <!-- ESTADO VAZIO -->
+        <div id="estado-vazio" class="hidden text-center py-10 px-4 border-2 border-dashed border-blue-200 rounded-2xl bg-blue-50/30 mt-2">
+            <p id="titulo-vazio" class="text-sm sm:text-base font-black text-banda-marinho mb-1">NENHUMA MÚSICA NO REPERTÓRIO</p>
+            <p id="subtitulo-vazio" class="text-xs font-bold text-slate-500">PREENCHA CANTOR, MÚSICA E TOM ACIMA E TOQUE EM ADICIONAR.</p>
+        </div>
+
+    </main>
+
+    <!-- BARRA INFERIOR FIXA COM EVENTO E BOTÃO COPIAR -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white border-t-2 border-blue-200 shadow-[0_-4px_12px_rgba(15,41,82,0.1)] z-30 p-2 sm:p-3">
+        <div class="max-w-3xl mx-auto">
+
+            <!-- Seletor de escopo quando existem músicas marcadas -->
+            <div id="barra-escopo" class="hidden mb-2 flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl px-2.5 py-1.5">
+                <span class="text-[10px] sm:text-[11px] font-black text-banda-marinho">COPIAR NO RESUMO:</span>
+                <div class="flex gap-1.5">
+                    <button type="button" id="btn-escopo-visiveis" onclick="definirEscopoEnvio('VISIVEIS')" class="text-[10px] font-black px-2.5 py-1 rounded-lg bg-banda-royal text-white">
+                        LISTA ATUAL
+                    </button>
+                    <button type="button" id="btn-escopo-marcadas" onclick="definirEscopoEnvio('MARCADAS')" class="text-[10px] font-black px-2.5 py-1 rounded-lg bg-white text-banda-marinho border border-blue-300">
+                        SÓ MARCADAS (<span id="qtd-escopo-marcadas">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2 items-center">
+                <!-- CAMPO DE TEXTO EVENTO -->
+                <div class="col-span-7 sm:col-span-8">
+                    <label for="input-evento" class="sr-only">EVENTO</label>
+                    <input
+                        type="text"
+                        id="input-evento"
+                        placeholder="EVENTO EX: CULTO"
+                        oninput="salvarEvento()"
+                        autocomplete="off"
+                        class="w-full h-12 px-3 bg-blue-50 border-2 border-blue-300 focus:border-banda-royal focus:bg-white focus:outline-none rounded-xl text-xs sm:text-sm font-black text-banda-marinho shadow-inner"
+                    >
+                </div>
+
+                <!-- BOTÃO COPIAR RESUMO -->
+                <button
+                    type="button"
+                    onclick="copiarResumo()"
+                    class="col-span-5 sm:col-span-4 h-12 px-3 bg-banda-royal hover:bg-banda-marinho active:scale-[0.99] text-white font-black text-xs sm:text-sm tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    <span>COPIAR</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NOTIFICAÇÃO DISCRETA PARA CÓPIA OU AVISO DE LISTA VAZIA -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-banda-marinho text-white border-2 border-white px-5 py-2.5 rounded-2xl shadow-xl font-black text-xs sm:text-sm tracking-wider z-50 transition-all duration-200 opacity-0 pointer-events-none whitespace-nowrap">
+        MENSAGEM
+    </div>
+
+    <!-- ÁREA OCULTA PARA CÓPIA -->
+    <textarea id="area-copia-oculta" class="fixed -left-[9999px] top-0" aria-hidden="true"></textarea>
+
+    <script>
+        // Chaves de persistência no localStorage
+        const STORAGE_MUSICAS_KEY = 'banda_cristo_conduz_musicas_v3';
+        const STORAGE_EVENTO_KEY = 'banda_cristo_conduz_evento_v3';
+
+        // Estado em memória com fallback seguro caso localStorage esteja indisponível
+        let repertorio = [];
+        let filtroCantorAtivo = 'TODOS';
+        let menuEngrenagemAbertoId = null;
+        let escopoEnvio = 'VISIVEIS'; // 'VISIVEIS' ou 'MARCADAS'
+
+        // Inicialização ao carregar a página
+        document.addEventListener('DOMContentLoaded', function () {
+            carregarDadosSalvos();
+            renderizarTudo();
+        });
+
+        // Carrega músicas e evento salvos com proteção try/catch
+        function carregarDadosSalvos() {
+            try {
+                const dadosMusicas = window.localStorage.getItem(STORAGE_MUSICAS_KEY);
+                if (dadosMusicas) {
+                    const lista = JSON.parse(dadosMusicas);
+                    if (Array.isArray(lista)) {
+                        repertorio = lista;
+                    }
+                }
+            } catch (err) {
+                console.warn('LocalStorage indisponível para músicas, usando memória.', err);
+            }
+
+            try {
+                const eventoSalvo = window.localStorage.getItem(STORAGE_EVENTO_KEY);
+                const inputEvento = document.getElementById('input-evento');
+                if (eventoSalvo && inputEvento) {
+                    inputEvento.value = eventoSalvo.toUpperCase();
+                }
+            } catch (err) {
+                console.warn('LocalStorage indisponível para evento, usando memória.', err);
+            }
+        }
+
+        // Salva o repertório no localStorage
+        function salvarRepertorio() {
+            try {
+                window.localStorage.setItem(STORAGE_MUSICAS_KEY, JSON.stringify(repertorio));
+            } catch (err) {
+                console.warn('Falha ao gravar músicas no localStorage.', err);
+            }
+        }
+
+        // Salva automaticamente o campo EVENTO em maiúsculas
+        function salvarEvento() {
+            const inputEvento = document.getElementById('input-evento');
+            if (!inputEvento) return;
+            const textoEvento = (inputEvento.value || '').toUpperCase();
+            try {
+                window.localStorage.setItem(STORAGE_EVENTO_KEY, textoEvento);
+            } catch (err) {
+                console.warn('Falha ao gravar evento no localStorage.', err);
+            }
+        }
+
+        // Gera identificador único para cada item
+        function gerarId() {
+            return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+        }
+
+        // Escapa caracteres especiais para evitar injeção HTML
+        function escaparHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Adiciona nova música ou salva alteração sem exibir mensagem flutuante
+        function adicionarOuSalvarMusica(event) {
+            if (event) event.preventDefault();
+
+            const inputEditId = document.getElementById('input-edit-id');
+            const inputCantor = document.getElementById('input-cantor');
+            const inputMusica = document.getElementById('input-musica');
+            const inputTom = document.getElementById('input-tom');
+
+            const cantor = (inputCantor.value || '').trim().toUpperCase();
+            const musica = (inputMusica.value || '').trim().toUpperCase();
+            const tom = (inputTom.value || '').trim().toUpperCase();
+
+            if (!cantor || !musica || !tom) {
+                return;
+            }
+
+            const editId = inputEditId.value;
+
+            if (editId) {
+                const indice = repertorio.findIndex(item => item.id === editId);
+                if (indice !== -1) {
+                    repertorio[indice].cantor = cantor;
+                    repertorio[indice].musica = musica;
+                    repertorio[indice].tom = tom;
+                }
+                sairModoEdicao();
+            } else {
+                repertorio.push({
+                    id: gerarId(),
+                    cantor: cantor,
+                    musica: musica,
+                    tom: tom,
+                    marcada: false
+                });
+
+                if (filtroCantorAtivo !== 'TODOS' && filtroCantorAtivo !== cantor) {
+                    filtroCantorAtivo = 'TODOS';
+                }
+            }
+
+            inputCantor.value = '';
+            inputMusica.value = '';
+            inputTom.value = '';
+            inputCantor.focus();
+
+            salvarRepertorio();
+            renderizarTudo();
+        }
+
+        // Preenche o formulário superior para editar uma música
+        function iniciarEdicao(id) {
+            const item = repertorio.find(m => m.id === id);
+            if (!item) return;
+
+            menuEngrenagemAbertoId = null;
+
+            document.getElementById('input-edit-id').value = item.id;
+            document.getElementById('input-cantor').value = item.cantor;
+            document.getElementById('input-musica').value = item.musica;
+            document.getElementById('input-tom').value = item.tom;
+
+            const secaoForm = document.getElementById('secao-formulario');
+            secaoForm.classList.remove('bg-blue-50/90', 'border-banda-royal');
+            secaoForm.classList.add('bg-amber-50', 'border-amber-500');
+
+            document.getElementById('banner-edicao').classList.remove('hidden');
+            document.getElementById('texto-submit-form').textContent = 'SALVAR ALTERAÇÃO';
+
+            const btnCancelar = document.getElementById('btn-cancelar-edicao');
+            btnCancelar.classList.remove('hidden');
+            btnCancelar.classList.add('flex');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('input-cantor').focus();
+            renderizarLista();
+        }
+
+        // Restaura o formulário ao estado padrão de adição
+        function sairModoEdicao() {
+            document.getElementById('input-edit-id').value = '';
+
+            const secaoForm = document.getElementById('secao-formulario');
+            secaoForm.classList.remove('bg-amber-50', 'border-amber-500');
+            secaoForm.classList.add('bg-blue-50/90', 'border-banda-royal');
+
+            document.getElementById('banner-edicao').classList.add('hidden');
+            document.getElementById('texto-submit-form').textContent = 'ADICIONAR';
+
+            const btnCancelar = document.getElementById('btn-cancelar-edicao');
+            btnCancelar.classList.add('hidden');
+            btnCancelar.classList.remove('flex');
+        }
+
+        // Cancela a edição e limpa os campos do formulário
+        function cancelarEdicao() {
+            sairModoEdicao();
+            document.getElementById('input-cantor').value = '';
+            document.getElementById('input-musica').value = '';
+            document.getElementById('input-tom').value = '';
+        }
+
+        // Alterna abertura do menu compacto da engrenagem
+        function toggleMenuEngrenagem(id) {
+            menuEngrenagemAbertoId = (menuEngrenagemAbertoId === id) ? null : id;
+            renderizarLista();
+        }
+
+        // Marca ou desmarca uma música
+        function alternarMarcacao(id) {
+            const item = repertorio.find(m => m.id === id);
+            if (!item) return;
+            item.marcada = !item.marcada;
+            menuEngrenagemAbertoId = null;
+            salvarRepertorio();
+            renderizarTudo();
+        }
+
+        // Desmarca todas as músicas marcadas
+        function desmarcarTodas() {
+            repertorio.forEach(m => {
+                m.marcada = false;
+            });
+            escopoEnvio = 'VISIVEIS';
+            salvarRepertorio();
+            renderizarTudo();
+        }
+
+        // Move música para cima (-1) ou para baixo (+1)
+        function moverMusica(id, direcao) {
+            const index = repertorio.findIndex(m => m.id === id);
+            if (index === -1) return;
+
+            const novoIndex = index + direcao;
+            if (novoIndex < 0 || novoIndex >= repertorio.length) return;
+
+            const temp = repertorio[index];
+            repertorio[index] = repertorio[novoIndex];
+            repertorio[novoIndex] = temp;
+
+            salvarRepertorio();
+            renderizarTudo();
+        }
+
+        // Exclui uma música do repertório
+        function excluirMusica(id) {
+            if (document.getElementById('input-edit-id').value === id) {
+                cancelarEdicao();
+            }
+            if (menuEngrenagemAbertoId === id) {
+                menuEngrenagemAbertoId = null;
+            }
+            repertorio = repertorio.filter(m => m.id !== id);
+            salvarRepertorio();
+            renderizarTudo();
+        }
+
+        // Seleciona filtro por cantor
+        function selecionarFiltroCantor(cantor) {
+            filtroCantorAtivo = cantor;
+            menuEngrenagemAbertoId = null;
+            renderizarTudo();
+        }
+
+        // Define se o resumo copiará a lista atual ou apenas as marcadas
+        function definirEscopoEnvio(escopo) {
+            escopoEnvio = escopo;
+            atualizarBarraRodape();
+        }
+
+        // Retorna lista filtrada pelo cantor ativo
+        function obterMusicasFiltradas() {
+            if (filtroCantorAtivo === 'TODOS') {
+                return repertorio;
+            }
+            return repertorio.filter(m => m.cantor === filtroCantorAtivo);
+        }
+
+        // Renderiza filtros, lista e rodapé
+        function renderizarTudo() {
+            renderizarFiltros();
+            renderizarLista();
+            atualizarBarraRodape();
+        }
+
+        // Renderiza barra automática de filtro por cantor com contagens
+        function renderizarFiltros() {
+            const container = document.getElementById('container-filtros-cantor');
+            const btnDesmarcar = document.getElementById('btn-desmarcar-todas');
+            const spanMarcadas = document.getElementById('contador-marcadas');
+
+            const totalMarcadas = repertorio.filter(m => m.marcada).length;
+            if (totalMarcadas > 0) {
+                btnDesmarcar.classList.remove('hidden');
+                spanMarcadas.textContent = totalMarcadas;
+            } else {
+                btnDesmarcar.classList.add('hidden');
+            }
+
+            const contagemPorCantor = {};
+            const cantoresUnicos = [];
+            repertorio.forEach(m => {
+                if (!contagemPorCantor[m.cantor]) {
+                    contagemPorCantor[m.cantor] = 0;
+                    cantoresUnicos.push(m.cantor);
+                }
+                contagemPorCantor[m.cantor]++;
+            });
+
+            if (filtroCantorAtivo !== 'TODOS' && !contagemPorCantor[filtroCantorAtivo]) {
+                filtroCantorAtivo = 'TODOS';
+            }
+
+            let html = '';
+            const ativoTodos = filtroCantorAtivo === 'TODOS';
+            html += `
+                <button
+                    type="button"
+                    onclick="selecionarFiltroCantor('TODOS')"
+                    class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-black tracking-wide transition-all border-2 ${
+                        ativoTodos
+                        ? 'bg-banda-royal text-white border-banda-royal shadow-xs'
+                        : 'bg-blue-50 text-banda-marinho border-blue-200 hover:bg-blue-100'
+                    }"
+                >
+                    TODOS (${repertorio.length})
+                </button>
+            `;
+
+            cantoresUnicos.forEach(cantor => {
+                const ativo = filtroCantorAtivo === cantor;
+                const cantorEscapado = escaparHTML(cantor);
+                const cantorJs = cantor.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                html += `
+                    <button
+                        type="button"
+                        onclick="selecionarFiltroCantor('${cantorJs}')"
+                        class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-black tracking-wide transition-all border-2 ${
+                            ativo
+                            ? 'bg-banda-royal text-white border-banda-royal shadow-xs'
+                            : 'bg-white text-banda-marinho border-blue-200 hover:bg-blue-50'
+                        }"
+                    >
+                        ${cantorEscapado} (${contagemPorCantor[cantor]})
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Renderiza os cartões de música em linha única com engrenagem discreta
+        function renderizarLista() {
+            const listaEl = document.getElementById('lista-repertorio');
+            const vazioEl = document.getElementById('estado-vazio');
+            const contadorEl = document.getElementById('contador-exibidas');
+            const tagFiltroEl = document.getElementById('tag-filtro-ativo');
+
+            const filtradas = obterMusicasFiltradas();
+            contadorEl.textContent = filtradas.length;
+
+            if (filtroCantorAtivo !== 'TODOS') {
+                tagFiltroEl.textContent = filtroCantorAtivo;
+                tagFiltroEl.classList.remove('hidden');
+            } else {
+                tagFiltroEl.classList.add('hidden');
+            }
+
+            if (filtradas.length === 0) {
+                listaEl.innerHTML = '';
+                vazioEl.classList.remove('hidden');
+                if (repertorio.length === 0) {
+                    document.getElementById('titulo-vazio').textContent = 'NENHUMA MÚSICA NO REPERTÓRIO';
+                    document.getElementById('subtitulo-vazio').textContent = 'PREENCHA CANTOR, MÚSICA E TOM ACIMA E TOQUE EM ADICIONAR.';
+                } else {
+                    document.getElementById('titulo-vazio').textContent = 'NENHUMA MÚSICA PARA ESTE CANTOR';
+                    document.getElementById('subtitulo-vazio').textContent = 'SELECIONE TODOS NO FILTRO ACIMA PARA VER O REPERTÓRIO COMPLETO.';
+                }
+                return;
+            }
+
+            vazioEl.classList.add('hidden');
+
+            let html = '';
+            filtradas.forEach((item, idx) => {
+                const indexGlobal = repertorio.findIndex(m => m.id === item.id);
+                const isFirst = indexGlobal === 0;
+                const isLast = indexGlobal === repertorio.length - 1;
+                const menuAberto = menuEngrenagemAbertoId === item.id;
+
+                const estiloCartao = item.marcada
+                    ? 'bg-banda-verdeFundo border-banda-verdeBorda'
+                    : 'bg-white border-blue-200 hover:border-banda-royal';
+
+                const seloOk = item.marcada
+                    ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-black bg-green-600 text-white tracking-wider shrink-0">OK</span>'
+                    : '';
+
+                html += `
+                <div class="item-card border-2 ${estiloCartao} rounded-2xl shadow-2xs transition-all overflow-hidden">
+                    <!-- LINHA ÚNICA DA MÚSICA -->
+                    <div class="px-2.5 sm:px-3.5 py-2.5 flex items-center justify-between gap-2">
+
+                        <!-- NÚMERO + CANTOR + MÚSICA -->
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                            <span class="w-6 h-6 rounded-lg bg-banda-marinho text-white text-xs font-black flex items-center justify-center shrink-0">
+                                ${idx + 1}
+                            </span>
+                            <div class="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-1.5">
+                                <span class="text-xs sm:text-sm font-black text-banda-royal shrink-0">
+                                    ${escaparHTML(item.cantor)}
+                                </span>
+                                <span class="text-slate-400 font-black text-xs">•</span>
+                                <span class="text-sm sm:text-base font-black text-banda-marinho truncate">
+                                    ${escaparHTML(item.musica)}
+                                </span>
+                                ${seloOk}
+                            </div>
+                        </div>
+
+                        <!-- TOM EM VERMELHO + ENGRENAGEM DISCRETA -->
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="px-2.5 py-1 rounded-xl bg-red-50 border border-red-200 text-banda-tom font-black text-sm sm:text-base tracking-wide min-w-[2.5rem] text-center">
+                                ${escaparHTML(item.tom)}
+                            </span>
+
+                            <button
+                                type="button"
+                                onclick="toggleMenuEngrenagem('${item.id}')"
+                                title="OPÇÕES DA MÚSICA"
+                                aria-label="OPÇÕES DA MÚSICA"
+                                class="p-2 rounded-xl transition-colors ${
+                                    menuAberto
+                                    ? 'bg-banda-marinho text-white'
+                                    : 'text-slate-500 hover:text-banda-marinho hover:bg-blue-50'
+                                }"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MENU COMPACTO COM MARCAR/DESMARCAR, EDITAR, SUBIR, DESCER E EXCLUIR -->
+                    ${menuAberto ? `
+                    <div class="bg-slate-50 border-t border-blue-100 px-2.5 py-2 grid grid-cols-5 gap-1.5">
+                        <button
+                            type="button"
+                            onclick="alternarMarcacao('${item.id}')"
+                            class="py-2 px-1 rounded-xl font-black text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1 border ${
+                                item.marcada
+                                ? 'bg-green-600 text-white border-green-700'
+                                : 'bg-white text-green-700 border-green-300 hover:bg-green-50'
+                            }"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>${item.marcada ? 'DESMARCAR' : 'MARCAR'}</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="iniciarEdicao('${item.id}')"
+                            class="py-2 px-1 rounded-xl bg-white text-banda-royal border border-blue-300 hover:bg-blue-50 font-black text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            <span>EDITAR</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="moverMusica('${item.id}', -1)"
+                            ${isFirst ? 'disabled' : ''}
+                            class="py-2 px-1 rounded-xl bg-white text-banda-marinho border border-slate-300 font-black text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1 ${isFirst ? 'opacity-35 cursor-not-allowed' : 'hover:bg-blue-50'}"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                            </svg>
+                            <span>SUBIR</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="moverMusica('${item.id}', 1)"
+                            ${isLast ? 'disabled' : ''}
+                            class="py-2 px-1 rounded-xl bg-white text-banda-marinho border border-slate-300 font-black text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1 ${isLast ? 'opacity-35 cursor-not-allowed' : 'hover:bg-blue-50'}"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                            <span>DESCER</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="excluirMusica('${item.id}')"
+                            class="py-2 px-1 rounded-xl bg-white text-red-600 border border-red-300 hover:bg-red-50 font-black text-[10px] sm:text-xs flex flex-col items-center justify-center gap-1"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            <span>EXCLUIR</span>
+                        </button>
+                    </div>
+                    ` : ''}
+                </div>
+                `;
+            });
+
+            listaEl.innerHTML = html;
+        }
+
+        // Atualiza barra de escopo de cópia quando há músicas marcadas
+        function atualizarBarraRodape() {
+            const barraEscopo = document.getElementById('barra-escopo');
+            const qtdMarcadasEl = document.getElementById('qtd-escopo-marcadas');
+            const btnVisiveis = document.getElementById('btn-escopo-visiveis');
+            const btnMarcadas = document.getElementById('btn-escopo-marcadas');
+
+            const totalMarcadas = repertorio.filter(m => m.marcada).length;
+            qtdMarcadasEl.textContent = totalMarcadas;
+
+            if (totalMarcadas > 0) {
+                barraEscopo.classList.remove('hidden');
+            } else {
+                barraEscopo.classList.add('hidden');
+                escopoEnvio = 'VISIVEIS';
+            }
+
+            if (escopoEnvio === 'MARCADAS') {
+                btnMarcadas.className = 'text-[10px] font-black px-2.5 py-1 rounded-lg bg-green-600 text-white';
+                btnVisiveis.className = 'text-[10px] font-black px-2.5 py-1 rounded-lg bg-white text-banda-marinho border border-blue-300';
+            } else {
+                btnVisiveis.className = 'text-[10px] font-black px-2.5 py-1 rounded-lg bg-banda-royal text-white';
+                btnMarcadas.className = 'text-[10px] font-black px-2.5 py-1 rounded-lg bg-white text-banda-marinho border border-blue-300';
+            }
+        }
+
+        // Monta o resumo formatado em MAIÚSCULAS com Banda, Evento (quando preenchido) e músicas
+        function gerarTextoResumo() {
+            let listaResumo = [];
+            let detalheFiltro = '';
+
+            if (escopoEnvio === 'MARCADAS') {
+                listaResumo = repertorio.filter(m => m.marcada);
+                detalheFiltro = 'MÚSICAS MARCADAS';
+            } else {
+                listaResumo = obterMusicasFiltradas();
+                if (filtroCantorAtivo !== 'TODOS') {
+                    detalheFiltro = `CANTOR: ${filtroCantorAtivo}`;
+                }
+            }
+
+            if (listaResumo.length === 0) {
+                return null;
+            }
+
+            const inputEvento = document.getElementById('input-evento');
+            const nomeEvento = inputEvento ? (inputEvento.value || '').trim().toUpperCase() : '';
+
+            let texto = `*BANDA CRISTO CONDUZ - REPERTÓRIO*\n`;
+            if (nomeEvento) {
+                texto += `*EVENTO: ${nomeEvento}*\n`;
+            }
+            if (detalheFiltro) {
+                texto += `${detalheFiltro}\n`;
+            }
+            texto += `\n`;
+
+            listaResumo.forEach((item, index) => {
+                const marcaOk = item.marcada && escopoEnvio !== 'MARCADAS' ? ' [OK]' : '';
+                texto += `${index + 1}. ${item.cantor.toUpperCase()} - ${item.musica.toUpperCase()} (TOM: ${item.tom.toUpperCase()})${marcaOk}\n`;
+            });
+
+            return texto.trim();
+        }
+
+        // Copia o resumo formatado para a área de transferência
+        function copiarResumo() {
+            const texto = gerarTextoResumo();
+            if (!texto) {
+                mostrarToast('ADICIONE MÚSICAS ANTES DE COPIAR');
+                return;
+            }
+
+            const areaCopia = document.getElementById('area-copia-oculta');
+            areaCopia.value = texto;
+            areaCopia.select();
+            areaCopia.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                mostrarToast('REPERTÓRIO COPIADO!');
+            } catch (err) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(texto).then(() => {
+                        mostrarToast('REPERTÓRIO COPIADO!');
+                    }).catch(() => {
+                        mostrarToast('NÃO FOI POSSÍVEL COPIAR');
+                    });
+                } else {
+                    mostrarToast('NÃO FOI POSSÍVEL COPIAR');
+                }
+            }
+        }
+
+        // Exibe notificação discreta apenas ao copiar ou avisar lista vazia
+        let timerToast;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensagem.toUpperCase();
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+
+            clearTimeout(timerToast);
+            timerToast = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
